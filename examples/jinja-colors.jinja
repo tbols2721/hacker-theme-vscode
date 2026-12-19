@@ -1,0 +1,17 @@
+{# Example model report #}
+{%- set model = "glimmer" -%}
+{% set runs = [
+    {"id": 1, "verified": true},
+    {"id": 2, "verified": false}
+] -%}
+{% macro label(run) -%}
+Run {{ run.id }}
+{%- endmacro -%}
+Model {{ model | upper }}
+{% for run in runs -%}
+{% if run.verified is defined and run.verified -%}
+{{ label(run) }} passed
+{% else -%}
+{{ label(run) }} needs review
+{% endif -%}
+{% endfor -%}

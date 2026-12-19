@@ -1,0 +1,627 @@
+{
+  "name": "Pro Hacker Theme Electric",
+  "type": "dark",
+  "include": "./Hacker Theme-color-theme.json",
+  "colors": {
+    "editor.selectionBackground": "#202743"
+  },
+  "semanticHighlighting": true,
+  "semanticTokenColors": {
+    "parameter:python": "#50ABFF",
+    "selfParameter:python": "#FF983D",
+    "clsParameter:python": "#FF983D",
+    "module:python": "#72D2FF",
+    "namespace:python": "#72D2FF",
+    "function:python": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "method:python": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "magicFunction:python": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "class:python": "#C182FF",
+    "type:python": "#C182FF",
+    "class.builtin:python": "#FF726D",
+    "class.typeHint:python": "#C182FF",
+    "class.builtin.typeHint:python": "#C182FF",
+    "function.decorator:python": "#C182FF",
+    "class.decorator:python": "#C182FF",
+    "class.builtin.decorator:python": "#C182FF",
+    "method.decorator:python": "#C182FF",
+    "variable.readonly:python": "#E0FF24",
+    "builtinConstant:python": "#E0FF24"
+  },
+  "tokenColors": [
+    {
+      "name": "Markdown • Code",
+      "scope": [
+        "markup.inline.raw.string.markdown",
+        "markup.fenced_code.block.markdown",
+        "markup.fenced_code.block.markdown meta.embedded.block",
+        "markup.fenced_code.block.markdown entity.name",
+        "markup.fenced_code.block.markdown entity.name.function",
+        "markup.fenced_code.block.markdown support.function",
+        "markup.fenced_code.block.markdown meta.function-call",
+        "markup.fenced_code.block.markdown variable",
+        "markup.fenced_code.block.markdown keyword",
+        "markup.fenced_code.block.markdown string",
+        "markup.fenced_code.block.markdown constant.numeric",
+        "markup.fenced_code.block.markdown constant.language",
+        "markup.fenced_code.block.markdown storage.type",
+        "markup.fenced_code.block.markdown storage.modifier",
+        "markup.fenced_code.block.markdown support.type",
+        "markup.raw.block.markdown"
+      ],
+      "settings": {
+        "foreground": "#00E5FF"
+      }
+    },
+    {
+      "name": "Markdown • Heading 1",
+      "scope": [
+        "heading.1.markdown entity.name.section.markdown"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Heading 2",
+      "scope": [
+        "heading.2.markdown entity.name.section.markdown"
+      ],
+      "settings": {
+        "foreground": "#C182FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Heading 3",
+      "scope": [
+        "heading.3.markdown entity.name.section.markdown"
+      ],
+      "settings": {
+        "foreground": "#50ABFF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Heading 4, 5, 6",
+      "scope": [
+        "heading.4.markdown entity.name.section.markdown",
+        "heading.5.markdown entity.name.section.markdown",
+        "heading.6.markdown entity.name.section.markdown"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Strong emphasis",
+      "scope": [
+        "markup.bold.markdown"
+      ],
+      "settings": {
+        "foreground": "#E0FF24",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Emphasis",
+      "scope": [
+        "markup.italic.markdown"
+      ],
+      "settings": {
+        "foreground": "#00FFB3",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markdown • Combined emphasis",
+      "scope": [
+        "markup.bold.markdown markup.italic.markdown",
+        "markup.italic.markdown markup.bold.markdown"
+      ],
+      "settings": {
+        "foreground": "#E0FF24",
+        "fontStyle": "bold italic"
+      }
+    },
+    {
+      "name": "Markdown • Heading and list markers, dividers",
+      "scope": [
+        "punctuation.definition.list.begin.markdown",
+        "meta.separator.markdown",
+        "markup.heading.markdown punctuation.definition.heading.markdown"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Quotations",
+      "scope": [
+        "markup.quote.markdown",
+        "punctuation.definition.quote.begin.markdown"
+      ],
+      "settings": {
+        "foreground": "#FF983D",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markdown • Link labels and image descriptions",
+      "scope": [
+        "string.other.link.title.markdown",
+        "string.other.link.description.markdown",
+        "constant.other.reference.link.markdown"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Link targets",
+      "scope": [
+        "markup.underline.link.markdown",
+        "markup.underline.link.image.markdown"
+      ],
+      "settings": {
+        "foreground": "#72D2FF",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "Markdown • Tables",
+      "scope": [
+        "markup.table.markdown"
+      ],
+      "settings": {
+        "foreground": "#11C700"
+      }
+    },
+    {
+      "name": "Markdown • Table separators",
+      "scope": [
+        "punctuation.definition.table.markdown",
+        "punctuation.separator.table.markdown"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB"
+      }
+    },
+    {
+      "name": "Markdown • Code delimiters",
+      "scope": [
+        "punctuation.definition.raw.markdown",
+        "markup.fenced_code.block.markdown punctuation.definition.markdown"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB"
+      }
+    },
+    {
+      "name": "Markdown • Code languages",
+      "scope": [
+        "markup.fenced_code.block.markdown fenced_code.block.language"
+      ],
+      "settings": {
+        "foreground": "#E0FF24",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown • Strikethrough",
+      "scope": [
+        "markup.strikethrough.markdown"
+      ],
+      "settings": {
+        "foreground": "#81A58B",
+        "fontStyle": "strikethrough"
+      }
+    },
+    {
+      "name": "Markdown • Comments",
+      "scope": [
+        "text.html.markdown comment.block.html",
+        "text.html.markdown punctuation.definition.comment.html"
+      ],
+      "settings": {
+        "foreground": "#81A58B",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Control flow and declarations",
+      "scope": [
+        "source.shell keyword.control",
+        "source.python keyword.control",
+        "source.python storage.type.function",
+        "source.python storage.type.class",
+        "source.python storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Commands and functions",
+      "scope": [
+        "source.shell support.function",
+        "source.shell entity.name.command",
+        "source.shell entity.name.function",
+        "source.python entity.name.function",
+        "source.python support.function",
+        "source.python meta.function-call.generic"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Quoted text",
+      "scope": [
+        "source.shell string.quoted",
+        "source.python string.quoted"
+      ],
+      "settings": {
+        "foreground": "#00FFB3"
+      }
+    },
+    {
+      "name": "Variables and parameters",
+      "scope": [
+        "source.shell variable",
+        "source.shell variable.parameter",
+        "source.shell punctuation.definition.variable",
+        "source.python variable.parameter",
+        "source.python support.variable",
+        "source.python meta.fstring"
+      ],
+      "settings": {
+        "foreground": "#50ABFF"
+      }
+    },
+    {
+      "name": "Options, numbers and constants",
+      "scope": [
+        "source.shell constant.other.option",
+        "source.shell constant.numeric",
+        "source.python constant.numeric",
+        "source.python constant.language",
+        "source.python constant.other.caps"
+      ],
+      "settings": {
+        "foreground": "#E0FF24"
+      }
+    },
+    {
+      "name": "Types and classes",
+      "scope": [
+        "source.python support.type",
+        "source.python entity.name.type"
+      ],
+      "settings": {
+        "foreground": "#C182FF"
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "source.shell keyword.operator",
+        "source.python keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Escapes and interpolation",
+      "scope": [
+        "source.shell constant.character.escape",
+        "source.shell punctuation.definition.subshell",
+        "source.python constant.character.escape",
+        "source.python constant.character.format.placeholder",
+        "source.python storage.type.string.python"
+      ],
+      "settings": {
+        "foreground": "#00E5FF"
+      }
+    },
+    {
+      "name": "Comments and docstrings",
+      "scope": [
+        "source.shell comment",
+        "source.shell punctuation.definition.comment",
+        "source.shell meta.shebang",
+        "source.python comment",
+        "source.python punctuation.definition.comment",
+        "source.python string.quoted.docstring"
+      ],
+      "settings": {
+        "foreground": "#81A58B",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "YAML keys",
+      "scope": [
+        "source.yaml entity.name.tag.yaml"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "YAML list markers and anchors",
+      "scope": [
+        "source.yaml punctuation.definition.block.sequence.item.yaml",
+        "source.yaml punctuation.definition.anchor.yaml",
+        "source.yaml punctuation.definition.alias.yaml",
+        "source.yaml variable.other.anchor.yaml",
+        "source.yaml variable.other.alias.yaml"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "YAML quoted and multiline strings",
+      "scope": [
+        "source.yaml string.quoted",
+        "source.yaml string.unquoted.block"
+      ],
+      "settings": {
+        "foreground": "#86FFAD"
+      }
+    },
+    {
+      "name": "YAML numbers, booleans and null",
+      "scope": [
+        "source.yaml constant.numeric",
+        "source.yaml constant.language"
+      ],
+      "settings": {
+        "foreground": "#E0FF24"
+      }
+    },
+    {
+      "name": "YAML comments",
+      "scope": [
+        "source.yaml comment",
+        "source.yaml punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#81A58B",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Python assignments",
+      "scope": [
+        "source.python keyword.operator.assignment",
+        "source.python meta.function.parameters.python keyword.operator.python"
+      ],
+      "settings": {
+        "foreground": "#50ABFF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Python instance and class parameters",
+      "scope": [
+        "source.python variable.language.special.self",
+        "source.python variable.language.special.cls",
+        "source.python variable.parameter.function.language.special.self",
+        "source.python variable.parameter.function.language.special.cls"
+      ],
+      "settings": {
+        "foreground": "#FF983D"
+      }
+    },
+    {
+      "name": "Python decorators",
+      "scope": [
+        "source.python entity.name.function.decorator",
+        "source.python punctuation.definition.decorator"
+      ],
+      "settings": {
+        "foreground": "#C182FF"
+      }
+    },
+    {
+      "name": "Python built-in exceptions",
+      "scope": [
+        "source.python support.type.exception"
+      ],
+      "settings": {
+        "foreground": "#FF726D"
+      }
+    },
+    {
+      "name": "Configuration keys",
+      "scope": [
+        "source.toml support.type.property-name",
+        "source.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json",
+        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Text values",
+      "scope": [
+        "source.json string.quoted",
+        "source.toml string.quoted",
+        "text.jinja string.quoted"
+      ],
+      "settings": {
+        "foreground": "#00FFB3"
+      }
+    },
+    {
+      "name": "Numbers",
+      "scope": [
+        "source.json constant.numeric",
+        "source.toml constant.numeric",
+        "text.jinja constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#E0FF24"
+      }
+    },
+    {
+      "name": "Booleans and null",
+      "scope": [
+        "source.json constant.language",
+        "source.toml constant.language",
+        "text.jinja constant.language"
+      ],
+      "settings": {
+        "foreground": "#FF983D",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Escapes",
+      "scope": [
+        "source.json constant.character.escape",
+        "source.toml constant.character.escape",
+        "text.jinja constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "Structure",
+      "scope": [
+        "source.json punctuation.definition.dictionary",
+        "source.json punctuation.definition.array",
+        "source.toml punctuation.definition.collection",
+        "text.jinja punctuation.definition.tag",
+        "text.jinja keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Assignments",
+      "scope": [
+        "source.json punctuation.separator.dictionary.key-value",
+        "source.toml keyword.operator.assignment",
+        "text.jinja keyword.operator.assignment"
+      ],
+      "settings": {
+        "foreground": "#50ABFF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Comments",
+      "scope": [
+        "source.json comment",
+        "source.json punctuation.definition.comment",
+        "source.toml comment",
+        "text.jinja comment"
+      ],
+      "settings": {
+        "foreground": "#81A58B",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "TOML sections",
+      "scope": [
+        "source.toml entity.name.section"
+      ],
+      "settings": {
+        "foreground": "#C182FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "TOML dates and times",
+      "scope": [
+        "source.toml constant.other.datetime"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "Jinja control flow",
+      "scope": [
+        "text.jinja keyword.control"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Jinja variables",
+      "scope": [
+        "text.jinja variable.other"
+      ],
+      "settings": {
+        "foreground": "#50ABFF"
+      }
+    },
+    {
+      "name": "Jinja properties",
+      "scope": [
+        "text.jinja variable.other.property"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "Jinja filters and calls",
+      "scope": [
+        "text.jinja support.function.filter",
+        "text.jinja entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Jinja tests",
+      "scope": [
+        "text.jinja support.type.test"
+      ],
+      "settings": {
+        "foreground": "#C182FF",
+        "fontStyle": "bold"
+      }
+    }
+  ]
+}

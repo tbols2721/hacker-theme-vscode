@@ -1,9 +1,13 @@
-# Change Log
+# Changelog
 
-All notable changes to the "hacker-theme" extension will be documented in this file.
+## 0.1.0
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+- Added Pro Hacker Theme Electric as a separately installable fork of Pro Hacker Theme.
+- Added electric syntax colors for Python, shell, Markdown, YAML, JSON, TOML and Jinja.
+- Enabled theme-based semantic highlighting and added Python-specific symbol colors.
+- Changed the editor selection background to navy (`#202743`).
+- Bundled syntax definitions for TOML and Jinja and added seven example files and PDF guides.
 
-## [Unreleased]
+## 0.0.2
 
-- Initial release
+Upstream theme used as the base for Electric.

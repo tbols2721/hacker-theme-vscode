@@ -1,0 +1,18 @@
+# Model profile
+defaults: &defaults
+  enabled: true
+  retries: 3
+  temperature: 0.7
+  note: null
+
+models:
+  - name: "alpha"
+    settings: *defaults
+    tags: [local, test]
+  - name: 'beta'
+    settings:
+      enabled: false
+      retries: 1
+    tags:
+      - local
+      - draft

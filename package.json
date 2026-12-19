@@ -1,26 +1,63 @@
 {
-  "name": "pro-hacker-theme",
-  "displayName": "Pro hacker theme",
-  "description": "VS Code Theme made for pro hackers. But no really, simple black and green theme to make you feel like hacker while you wirte poor code.",
-  "version": "0.0.2",
-  "publisher": "CamilaMartinezBedoya",
+  "name": "pro-hacker-theme-electric",
+  "displayName": "Pro Hacker Theme Electric",
+  "description": "Green on black with electric syntax colors for Python, shell, Markdown, YAML, JSON, TOML and Jinja.",
+  "version": "0.1.0",
+  "publisher": "tbols2721",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cammarb/hacker-theme-vscode"
+    "url": "https://github.com/tbols2721/hacker-theme-vscode"
   },
   "icon": "icon.png",
   "engines": {
     "vscode": "^1.52.0"
   },
   "categories": [
-    "Themes"
+    "Themes",
+    "Programming Languages"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Pro Hacker Theme",
+        "label": "Pro Hacker Theme Electric",
         "uiTheme": "vs-dark",
-        "path": "./themes/Hacker Theme-color-theme.json"
+        "path": "./themes/Electric-color-theme.json"
+      }
+    ],
+    "languages": [
+      {
+        "id": "toml",
+        "aliases": [
+          "TOML",
+          "toml"
+        ],
+        "extensions": [
+          ".toml"
+        ]
+      },
+      {
+        "id": "jinja",
+        "aliases": [
+          "Jinja",
+          "jinja"
+        ],
+        "extensions": [
+          ".jinja",
+          ".jinja2",
+          ".j2"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "toml",
+        "scopeName": "source.toml",
+        "path": "./syntaxes/toml.tmLanguage.json"
+      },
+      {
+        "language": "jinja",
+        "scopeName": "text.jinja",
+        "path": "./syntaxes/jinja.tmLanguage.json"
       }
     ]
   }

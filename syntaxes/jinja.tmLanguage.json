@@ -1,0 +1,169 @@
+{
+  "name": "Jinja",
+  "scopeName": "text.jinja",
+  "patterns": [
+    {
+      "begin": "{#[-+]?",
+      "end": "[-+]?#}",
+      "name": "comment.block.jinja"
+    },
+    {
+      "begin": "\\{%[-+]?\\s*raw\\s*[-+]?%\\}",
+      "end": "\\{%[-+]?\\s*endraw\\s*[-+]?%\\}",
+      "name": "meta.raw.jinja",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.jinja"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.jinja"
+        }
+      }
+    },
+    {
+      "begin": "\\{\\{[-+]?",
+      "end": "[-+]?\\}\\}",
+      "name": "meta.expression.jinja",
+      "patterns": [
+        {
+          "include": "#expr"
+        }
+      ],
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.jinja"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.jinja"
+        }
+      }
+    },
+    {
+      "begin": "\\{%[-+]?",
+      "end": "[-+]?%\\}",
+      "name": "meta.statement.jinja",
+      "patterns": [
+        {
+          "include": "#expr"
+        }
+      ],
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.jinja"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.jinja"
+        }
+      }
+    }
+  ],
+  "repository": {
+    "expr": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.jinja",
+          "patterns": [
+            {
+              "match": "\\\\(?:[uU][a-fA-F0-9]{4,8}|x[a-fA-F0-9]{2}|.)",
+              "name": "constant.character.escape.jinja"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'|$",
+          "name": "string.quoted.single.jinja",
+          "patterns": [
+            {
+              "match": "\\\\(?:[uU][a-fA-F0-9]{4,8}|x[a-fA-F0-9]{2}|.)",
+              "name": "constant.character.escape.jinja"
+            }
+          ]
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "name": "meta.dictionary.jinja",
+          "patterns": [
+            {
+              "include": "#expr"
+            }
+          ],
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.dictionary.jinja"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.dictionary.jinja"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:true|false|none|True|False|None)\\b",
+          "name": "constant.language.jinja"
+        },
+        {
+          "match": "\\b(?:and|or|not|in|is)\\b",
+          "name": "keyword.operator.logical.jinja"
+        },
+        {
+          "match": "\\b(?:if|else|elif|endif|for|endfor|set|endset|macro|endmacro|call|endcall|filter|endfilter|block|endblock|extends|include|with|endwith|import|from|as|do|break|continue|recursive|autoescape|endautoescape|trans|endtrans|generation|endgeneration)\\b",
+          "name": "keyword.control.jinja"
+        },
+        {
+          "match": "(\\|)(\\s*)([a-zA-Z_]\\w*(?:\\.\\w+)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.pipe.jinja"
+            },
+            "3": {
+              "name": "support.function.filter.jinja"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:defined|undefined|mapping|sequence|iterable|number|string|boolean|integer|none|even|odd|equalto|sameas)\\b",
+          "name": "support.type.test.jinja"
+        },
+        {
+          "match": "\\b(?:0[xX][\\da-fA-F_]+|\\d[\\d_]*(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b",
+          "name": "constant.numeric.jinja"
+        },
+        {
+          "match": "[A-Za-z_]\\w*(?=\\s*\\()",
+          "name": "entity.name.function.jinja"
+        },
+        {
+          "match": "(?<=\\.)[A-Za-z_]\\w*",
+          "name": "variable.other.property.jinja"
+        },
+        {
+          "match": "[A-Za-z_]\\w*",
+          "name": "variable.other.jinja"
+        },
+        {
+          "match": "==|!=|>=|<=|//|\\*\\*|[+\\-*/%~<>|]",
+          "name": "keyword.operator.jinja"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.jinja"
+        },
+        {
+          "match": "[\\[\\]().,:]",
+          "name": "punctuation.separator.jinja"
+        }
+      ]
+    }
+  }
+}

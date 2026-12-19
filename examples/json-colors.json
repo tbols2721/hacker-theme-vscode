@@ -1,0 +1,16 @@
+{
+  "model": "glimmer",
+  "verified": true,
+  "seconds": 11.242,
+  "requests": 2,
+  "acceptance_pct": 48.33,
+  "error": null,
+  "note": "First line\nSecond line",
+  "tags": ["local", "test"],
+  "runs": [
+    {
+      "id": 1,
+      "verified": false
+    }
+  ]
+}
