@@ -15,3 +15,7 @@ report() {
 report alpha 95
 report beta 72
 report gamma 88 | grep -i ready
+
+# Uppercase environment references and command substitution
+location="$(pwd)"
+printf 'Home: %s, current: %s\n' "$HOME" "$location"

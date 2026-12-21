@@ -1,0 +1,10 @@
+{
+  "scopeName": "electric.shell",
+  "injectionSelector": "L:source.shell -comment -string.quoted.single -string.unquoted.heredoc",
+  "patterns": [
+    {
+      "match": "\\$(?:[A-Z_][A-Z0-9_]*\\b|\\{[A-Z_][A-Z0-9_]*\\})",
+      "name": "variable.other.environment.shell"
+    }
+  ]
+}

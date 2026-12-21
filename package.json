@@ -1,8 +1,8 @@
 {
   "name": "pro-hacker-theme-electric",
   "displayName": "Pro Hacker Theme Electric",
-  "description": "Green on black with electric syntax colors for Python, shell, Markdown, YAML, JSON, TOML and Jinja.",
-  "version": "0.1.0",
+  "description": "Green on black with Electric syntax colors for Python, Bash, PowerShell, JavaScript, TypeScript, Terraform, Dockerfile, Markdown and configuration files.",
+  "version": "0.2.0",
   "publisher": "tbols2721",
   "repository": {
     "type": "git",
@@ -58,7 +58,41 @@
         "language": "jinja",
         "scopeName": "text.jinja",
         "path": "./syntaxes/jinja.tmLanguage.json"
+      },
+      {
+        "scopeName": "electric.shell",
+        "path": "./syntaxes/shell.tmLanguage.json",
+        "injectTo": [
+          "source.shell"
+        ]
+      },
+      {
+        "scopeName": "electric.dockerfile",
+        "path": "./syntaxes/dockerfile.tmLanguage.json",
+        "injectTo": [
+          "source.dockerfile"
+        ]
+      },
+      {
+        "scopeName": "electric.powershell",
+        "path": "./syntaxes/powershell.tmLanguage.json",
+        "injectTo": [
+          "source.powershell"
+        ]
       }
     ]
+  },
+  "devDependencies": {
+    "@shikijs/langs": "4.7.0",
+    "@vscode/vsce": "4.1.1",
+    "jsonc-parser": "3.3.1",
+    "pdfkit": "0.21.0",
+    "vscode-oniguruma": "1.7.0",
+    "vscode-textmate": "9.4.1"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test",
+    "package": "npm run build && npm test && vsce package --no-dependencies --skip-license --githubBranch master"
   }
 }

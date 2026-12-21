@@ -1,36 +1,36 @@
 # Building and checking Electric
 
-## Run from source
+## Preview from source
 
-Open the repository root in VS Code and press **F5**. In the new window, run **Preferences: Color Theme** and select **Pro Hacker Theme Electric**. Open the [examples](examples) as source files.
+Open the repository in VS Code or Insiders and press **F5**. In the Extension Development Host, choose **Preferences → Color Theme → Pro Hacker Theme Electric**. Open an example file to check the highlighting. The generated theme is committed, so previews work without installing build tools.
 
-The [Electric theme](themes/Electric-color-theme.json) includes the [upstream theme](themes/Hacker%20Theme-color-theme.json). Keep the base file in the package. Edit Electric's `colors` for editor UI, `tokenColors` for TextMate rules and `semanticTokenColors` for Python symbols. The [extension manifest](package.json) registers the theme and both [grammars](syntaxes).
+## Build a portable VSIX
 
-## Build a local VSIX
-
-With Node.js 24 and npm, run the following from the repository root. The packager is a build tool. The extension has no runtime dependencies.
+Use Node.js 24 and npm from the repository root.
 
 ```sh
-npx --yes @vscode/vsce@4.1.1 package --no-dependencies --skip-license --githubBranch master
+npm ci --ignore-scripts
+npm run package
 ```
 
-The source tree has no license file. The command skips that packaging check for the local build.
+The package command rebuilds the theme and PDF guides, runs the tests and produces `pro-hacker-theme-electric-0.2.0.vsix`. The build skips the VSCE license-file check because the source tree has no license file. All npm dependencies are development tools. The extension contributes data only and needs no Node.js installation to run.
 
 ## Install
 
-Run **Extensions: Install from VSIX...** and choose `pro-hacker-theme-electric-0.1.0.vsix`. Alternatively, use the VS Code Insiders CLI.
+Select **Extensions: Install from VSIX...** in the Command Palette, or run one of these commands in the folder containing the VSIX.
 
 ```sh
-code-insiders --install-extension ./pro-hacker-theme-electric-0.1.0.vsix
+code --install-extension ./pro-hacker-theme-electric-0.2.0.vsix
+code-insiders --install-extension ./pro-hacker-theme-electric-0.2.0.vsix
 ```
 
-Use `code` for stable VS Code. Select **Pro Hacker Theme Electric** in **Preferences: Color Theme**.
+Choose **Pro Hacker Theme Electric** in **Preferences: Color Theme**. Use **Developer: Reload Window** if an existing window still shows the previous palette.
 
-## Check the colors
+## Change the palette
 
-1. Compare the seven [examples and PDF guides](README.md#examples-and-color-guides). Check the language mode in the status bar if a file looks like plain text.
-2. In Python, compare `score` in the function signature and body with Pylance active. Check `=` against `==` and compare the two uses of `in`.
-3. Select a block containing magenta operators. The selection should be dark navy. For a closer look, run **Developer: Inspect Editor Tokens and Scopes** on the selected token.
-4. Check nested JSON keys, YAML anchors and Markdown code fences. Open the TOML and Jinja examples with only the bundled grammars enabled.
+1. Edit the palette or rules in [src/theme.mjs](src/theme.mjs). Keep the included [base theme](themes/Hacker%20Theme-color-theme.json) in the extension.
+2. Edit [guide examples and notes](src/guides.mjs) when changing a color's meaning. The build uses TextMate to highlight the examples. Python module colors in the guide also reflect the Pylance rule.
+3. Run `npm run build` and `npm test`. Commit the generated [Electric theme](themes/Electric-color-theme.json) and [guides](docs/) with the source changes.
+4. Use **Developer: Inspect Editor Tokens and Scopes** on a sample if a color differs from the guide. Check language mode, installed grammars, semantic highlighting and any user or workspace overrides.
 
-A user or workspace override can change the result. Check `editor.tokenColorCustomizations`, `editor.semanticTokenColorCustomizations`, `editor.semanticHighlighting.enabled` and `workbench.colorCustomizations` if your colors differ. Rules scoped to `[Pro Hacker Theme]` apply only to the original theme.
+GitHub Actions checks the generated files and uploads the VSIX as a build artifact. It does not publish to the Marketplace.

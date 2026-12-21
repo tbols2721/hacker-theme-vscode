@@ -1,0 +1,11 @@
+{
+  "scopeName": "electric.powershell",
+  "injectionSelector": "L:source.powershell -comment -string",
+  "patterns": [
+    {
+      "comment": "Keep comparisons, logical operators and negative numbers in the PowerShell grammar.",
+      "match": "(?<!\\S)-(?!(?i:[ci]?(?:eq|ne|[gl][et]|(?:not)?(?:like|match|contains|in)|replace|split)|isnot|is|as|join|b?(?:and|or|not|xor)|shl|shr|f)\\b)[a-zA-Z]\\w*",
+      "name": "constant.other.parameter.powershell"
+    }
+  ]
+}

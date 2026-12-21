@@ -1,0 +1,32 @@
+{
+  "scopeName": "electric.dockerfile",
+  "injectionSelector": "L:source.dockerfile -comment -string.quoted.single",
+  "patterns": [
+    {
+      "match": "^\\s*(?i:(FROM))\\s+(?:--platform=\\S+\\s+)?\\S+\\s+(?i:(AS))\\s+([\\w.-]+)",
+      "captures": {
+        "1": { "name": "keyword.other.special-method.dockerfile" },
+        "2": { "name": "keyword.other.special-method.dockerfile" },
+        "3": { "name": "entity.name.type.stage.dockerfile" }
+      }
+    },
+    {
+      "match": "^\\s*(?i:(COPY|ADD))\\s+--from=([\\w.-]+)",
+      "captures": {
+        "1": { "name": "keyword.other.special-method.dockerfile" },
+        "2": { "name": "entity.name.type.stage.dockerfile" }
+      }
+    },
+    {
+      "match": "^\\s*(?i:(ENV|ARG))\\s+([a-zA-Z_]\\w*)",
+      "captures": {
+        "1": { "name": "keyword.other.special-method.dockerfile" },
+        "2": { "name": "variable.other.definition.dockerfile" }
+      }
+    },
+    {
+      "match": "(?<!\\\\)\\$(?:[a-zA-Z_]\\w*|\\{[a-zA-Z_]\\w*\\})",
+      "name": "variable.other.environment.dockerfile"
+    }
+  ]
+}

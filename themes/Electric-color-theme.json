@@ -3,7 +3,43 @@
   "type": "dark",
   "include": "./Hacker Theme-color-theme.json",
   "colors": {
-    "editor.selectionBackground": "#202743"
+    "editor.background": "#000000",
+    "editor.foreground": "#11C700",
+    "editor.selectionBackground": "#202743",
+    "editorCursor.foreground": "#FFFFFF",
+    "editorCursor.background": "#000000",
+    "terminalCursor.foreground": "#FFFFFF",
+    "terminalCursor.background": "#000000",
+    "button.background": "#11C700",
+    "button.hoverBackground": "#0DA100",
+    "button.foreground": "#000000",
+    "activityBarBadge.background": "#11C700",
+    "activityBarBadge.foreground": "#000000",
+    "list.activeSelectionBackground": "#11C700",
+    "list.activeSelectionForeground": "#000000",
+    "list.activeSelectionIconForeground": "#000000",
+    "statusBar.debuggingBackground": "#0DA100",
+    "statusBar.debuggingForeground": "#000000",
+    "tab.activeBackground": "#0DA100",
+    "tab.activeForeground": "#000000",
+    "terminal.background": "#000000",
+    "terminal.foreground": "#11C700",
+    "terminal.ansiBlack": "#000000",
+    "terminal.ansiBrightBlack": "#81A58B",
+    "terminal.ansiRed": "#FF726D",
+    "terminal.ansiBrightRed": "#FF983D",
+    "terminal.ansiGreen": "#11C700",
+    "terminal.ansiBrightGreen": "#39FF14",
+    "terminal.ansiYellow": "#E0FF24",
+    "terminal.ansiBrightYellow": "#E0FF24",
+    "terminal.ansiBlue": "#50ABFF",
+    "terminal.ansiBrightBlue": "#72D2FF",
+    "terminal.ansiMagenta": "#FF2BEB",
+    "terminal.ansiBrightMagenta": "#C182FF",
+    "terminal.ansiCyan": "#00E5FF",
+    "terminal.ansiBrightCyan": "#00FFB3",
+    "terminal.ansiWhite": "#AAAAAA",
+    "terminal.ansiBrightWhite": "#FFFFFF"
   },
   "semanticHighlighting": true,
   "semanticTokenColors": {
@@ -34,7 +70,59 @@
     "class.builtin.decorator:python": "#C182FF",
     "method.decorator:python": "#C182FF",
     "variable.readonly:python": "#E0FF24",
-    "builtinConstant:python": "#E0FF24"
+    "builtinConstant:python": "#E0FF24",
+    "function:javascript": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "method:javascript": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "parameter:javascript": "#50ABFF",
+    "class:javascript": "#C182FF",
+    "interface:javascript": "#C182FF",
+    "type:javascript": "#C182FF",
+    "typeParameter:javascript": "#C182FF",
+    "function:javascriptreact": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "method:javascriptreact": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "parameter:javascriptreact": "#50ABFF",
+    "class:javascriptreact": "#C182FF",
+    "interface:javascriptreact": "#C182FF",
+    "type:javascriptreact": "#C182FF",
+    "typeParameter:javascriptreact": "#C182FF",
+    "function:typescript": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "method:typescript": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "parameter:typescript": "#50ABFF",
+    "class:typescript": "#C182FF",
+    "interface:typescript": "#C182FF",
+    "type:typescript": "#C182FF",
+    "typeParameter:typescript": "#C182FF",
+    "function:typescriptreact": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "method:typescriptreact": {
+      "foreground": "#00E5FF",
+      "bold": true
+    },
+    "parameter:typescriptreact": "#50ABFF",
+    "class:typescriptreact": "#C182FF",
+    "interface:typescriptreact": "#C182FF",
+    "type:typescriptreact": "#C182FF",
+    "typeParameter:typescriptreact": "#C182FF"
   },
   "tokenColors": [
     {
@@ -372,6 +460,7 @@
         "source.yaml punctuation.definition.anchor.yaml",
         "source.yaml punctuation.definition.alias.yaml",
         "source.yaml variable.other.anchor.yaml",
+        "source.yaml entity.name.type.anchor.yaml",
         "source.yaml variable.other.alias.yaml"
       ],
       "settings": {
@@ -621,6 +710,404 @@
       "settings": {
         "foreground": "#C182FF",
         "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Shell environment references",
+      "scope": [
+        "source.shell variable.other.environment"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "Shell local declarations",
+      "scope": [
+        "source.shell storage.modifier.local"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Shell exported declarations",
+      "scope": [
+        "source.shell storage.modifier.export"
+      ],
+      "settings": {
+        "foreground": "#72D2FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Shell command substitution",
+      "scope": [
+        "source.shell punctuation.definition.evaluation.backticks"
+      ],
+      "settings": {
+        "foreground": "#00E5FF"
+      }
+    },
+    {
+      "name": "Docker instructions",
+      "scope": [
+        "source.dockerfile keyword.other.special-method",
+        "source.dockerfile keyword.control"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Docker build stages",
+      "scope": [
+        "source.dockerfile entity.name.type.stage"
+      ],
+      "settings": {
+        "foreground": "#C182FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Docker environment",
+      "scope": [
+        "source.dockerfile variable.other"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "JS and TS declarations",
+      "scope": [
+        "source.js storage.type",
+        "source.js storage.modifier",
+        "source.js keyword.control",
+        "source.jsx storage.type",
+        "source.jsx storage.modifier",
+        "source.jsx keyword.control",
+        "source.ts storage.type",
+        "source.ts storage.modifier",
+        "source.ts keyword.control",
+        "source.tsx storage.type",
+        "source.tsx storage.modifier",
+        "source.tsx keyword.control"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "JS and TS functions",
+      "scope": [
+        "source.js entity.name.function",
+        "source.js support.function",
+        "source.jsx entity.name.function",
+        "source.jsx support.function",
+        "source.ts entity.name.function",
+        "source.ts support.function",
+        "source.tsx entity.name.function",
+        "source.tsx support.function"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "JS and TS types",
+      "scope": [
+        "source.js entity.name.type",
+        "source.js support.type",
+        "source.js support.class",
+        "source.jsx entity.name.type",
+        "source.jsx support.type",
+        "source.jsx support.class",
+        "source.ts entity.name.type",
+        "source.ts support.type",
+        "source.ts support.class",
+        "source.tsx entity.name.type",
+        "source.tsx support.type",
+        "source.tsx support.class"
+      ],
+      "settings": {
+        "foreground": "#C182FF"
+      }
+    },
+    {
+      "name": "JS and TS imports",
+      "scope": [
+        "source.js meta.import variable.other",
+        "source.jsx meta.import variable.other",
+        "source.ts meta.import variable.other",
+        "source.tsx meta.import variable.other"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "JS and TS parameters",
+      "scope": [
+        "source.js variable.parameter",
+        "source.jsx variable.parameter",
+        "source.ts variable.parameter",
+        "source.tsx variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#50ABFF"
+      }
+    },
+    {
+      "name": "JS and TS interpolation",
+      "scope": [
+        "source.js punctuation.definition.template-expression",
+        "source.jsx punctuation.definition.template-expression",
+        "source.ts punctuation.definition.template-expression",
+        "source.tsx punctuation.definition.template-expression"
+      ],
+      "settings": {
+        "foreground": "#00E5FF"
+      }
+    },
+    {
+      "name": "PowerShell commands",
+      "scope": [
+        "source.powershell support.function",
+        "source.powershell entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "PowerShell parameters and variables",
+      "scope": [
+        "source.powershell variable",
+        "source.powershell support.variable",
+        "source.powershell punctuation.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#50ABFF"
+      }
+    },
+    {
+      "name": "PowerShell switches",
+      "scope": [
+        "source.powershell constant.other.parameter"
+      ],
+      "settings": {
+        "foreground": "#E0FF24"
+      }
+    },
+    {
+      "name": "PowerShell types",
+      "scope": [
+        "source.powershell storage.type"
+      ],
+      "settings": {
+        "foreground": "#C182FF"
+      }
+    },
+    {
+      "name": "PowerShell control flow",
+      "scope": [
+        "source.powershell keyword.control",
+        "source.powershell meta.function storage.type.powershell"
+      ],
+      "settings": {
+        "foreground": "#39FF14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "HCL block types",
+      "scope": [
+        "source.hcl entity.name.type",
+        "source.hcl storage.type",
+        "source.terraform entity.name.type",
+        "source.terraform storage.type"
+      ],
+      "settings": {
+        "foreground": "#C182FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "HCL block labels",
+      "scope": [
+        "source.hcl variable.other.enummember",
+        "source.terraform variable.other.enummember"
+      ],
+      "settings": {
+        "foreground": "#72D2FF"
+      }
+    },
+    {
+      "name": "HCL attributes",
+      "scope": [
+        "source.hcl variable.declaration variable.other.readwrite",
+        "source.hcl meta.mapping.key variable.other.readwrite",
+        "source.terraform variable.declaration variable.other.readwrite",
+        "source.terraform meta.mapping.key variable.other.readwrite"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "HCL calls",
+      "scope": [
+        "source.hcl support.function",
+        "source.terraform support.function"
+      ],
+      "settings": {
+        "foreground": "#00E5FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "HCL references",
+      "scope": [
+        "source.hcl variable.other.readwrite",
+        "source.hcl variable.other.member",
+        "source.terraform variable.other.readwrite",
+        "source.terraform variable.other.member"
+      ],
+      "settings": {
+        "foreground": "#50ABFF"
+      }
+    },
+    {
+      "name": "HCL interpolation",
+      "scope": [
+        "source.hcl keyword.other.interpolation",
+        "source.terraform keyword.other.interpolation"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Script and infrastructure strings",
+      "scope": [
+        "source.js string.quoted",
+        "source.js string.template",
+        "source.js string.unquoted.heredoc",
+        "source.jsx string.quoted",
+        "source.jsx string.template",
+        "source.jsx string.unquoted.heredoc",
+        "source.ts string.quoted",
+        "source.ts string.template",
+        "source.ts string.unquoted.heredoc",
+        "source.tsx string.quoted",
+        "source.tsx string.template",
+        "source.tsx string.unquoted.heredoc",
+        "source.powershell string.quoted",
+        "source.powershell string.template",
+        "source.powershell string.unquoted.heredoc",
+        "source.hcl string.quoted",
+        "source.hcl string.template",
+        "source.hcl string.unquoted.heredoc",
+        "source.terraform string.quoted",
+        "source.terraform string.template",
+        "source.terraform string.unquoted.heredoc",
+        "source.dockerfile string.quoted",
+        "source.dockerfile string.template",
+        "source.dockerfile string.unquoted.heredoc"
+      ],
+      "settings": {
+        "foreground": "#00FFB3"
+      }
+    },
+    {
+      "name": "Script and infrastructure constants",
+      "scope": [
+        "source.js constant.numeric",
+        "source.js constant.language",
+        "source.jsx constant.numeric",
+        "source.jsx constant.language",
+        "source.ts constant.numeric",
+        "source.ts constant.language",
+        "source.tsx constant.numeric",
+        "source.tsx constant.language",
+        "source.powershell constant.numeric",
+        "source.powershell constant.language",
+        "source.hcl constant.numeric",
+        "source.hcl constant.language",
+        "source.terraform constant.numeric",
+        "source.terraform constant.language",
+        "source.dockerfile constant.numeric",
+        "source.dockerfile constant.language"
+      ],
+      "settings": {
+        "foreground": "#E0FF24"
+      }
+    },
+    {
+      "name": "Script and infrastructure operators",
+      "scope": [
+        "source.js keyword.operator",
+        "source.jsx keyword.operator",
+        "source.ts keyword.operator",
+        "source.tsx keyword.operator",
+        "source.powershell keyword.operator",
+        "source.hcl keyword.operator",
+        "source.terraform keyword.operator",
+        "source.dockerfile keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#FF2BEB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Script and infrastructure assignments",
+      "scope": [
+        "source.js keyword.operator.assignment",
+        "source.jsx keyword.operator.assignment",
+        "source.ts keyword.operator.assignment",
+        "source.tsx keyword.operator.assignment",
+        "source.powershell keyword.operator.assignment",
+        "source.hcl keyword.operator.assignment",
+        "source.terraform keyword.operator.assignment",
+        "source.dockerfile keyword.operator.assignment"
+      ],
+      "settings": {
+        "foreground": "#50ABFF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Script and infrastructure comments",
+      "scope": [
+        "source.js comment",
+        "source.js punctuation.definition.comment",
+        "source.jsx comment",
+        "source.jsx punctuation.definition.comment",
+        "source.ts comment",
+        "source.ts punctuation.definition.comment",
+        "source.tsx comment",
+        "source.tsx punctuation.definition.comment",
+        "source.powershell comment",
+        "source.powershell punctuation.definition.comment",
+        "source.hcl comment",
+        "source.hcl punctuation.definition.comment",
+        "source.terraform comment",
+        "source.terraform punctuation.definition.comment",
+        "source.dockerfile comment",
+        "source.dockerfile punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#81A58B",
+        "fontStyle": "italic"
       }
     }
   ]
