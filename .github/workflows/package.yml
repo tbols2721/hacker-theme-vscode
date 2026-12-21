@@ -30,3 +30,57 @@ jobs:
           name: pro-hacker-theme-electric
           path: pro-hacker-theme-electric-*.vsix
           if-no-files-found: error
+
+  release:
+    needs: package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: electric-releases
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pro-hacker-theme-electric
+      - name: Publish the tested VSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head_sha=$(gh api "repos/$GH_REPO/git/ref/heads/master" --jq .object.sha)
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "Skipping an outdated build because master has advanced."
+            exit 0
+          fi
+
+          name=pro-hacker-theme-electric
+          version=$(unzip -p "$name"-*.vsix extension/package.json | jq -er .version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          file="$name-$version.vsix"
+          test -s "$file"
+          install="In VS Code or Insiders, run **Extensions: Install from VSIX...** and choose the downloaded file."
+
+          # Keep the first successful build of each version available for rollback.
+          if ! gh release view "v$version" >/dev/null 2>&1; then
+            gh release create "v$version" "$file" --target "$GITHUB_SHA" \
+              --title "Pro Hacker Theme Electric $version" \
+              --notes "$install [Changelog](https://github.com/$GH_REPO/blob/v$version/CHANGELOG.md)"
+          fi
+
+          # Only this moving tag and its fixed-name asset change on subsequent pushes.
+          cp "$file" "$name.vsix"
+          notes="Electric $version built from $GITHUB_SHA. $install"
+          if gh release view latest-build >/dev/null 2>&1; then
+            gh release upload latest-build "$name.vsix" --clobber
+            gh api --method PATCH "repos/$GH_REPO/git/refs/tags/latest-build" \
+              -f sha="$GITHUB_SHA" --silent
+            gh release edit latest-build --notes "$notes"
+          else
+            gh release create latest-build "$name.vsix" --target "$GITHUB_SHA" \
+              --prerelease --title "Latest build" --notes "$notes"
+          fi
