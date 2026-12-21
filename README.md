@@ -1,12 +1,18 @@
 # Pro Hacker Theme Electric
 
+[![Download latest VSIX](https://img.shields.io/badge/Download_latest_VSIX-202743?style=for-the-badge&logo=github&logoColor=00E5FF)](https://github.com/tbols2721/hacker-theme-vscode/releases/download/latest-build/pro-hacker-theme-electric.vsix)
+
 A green-on-black theme for VS Code and VS Code Insiders. Electric cyan picks out function calls and configuration keys. Magenta marks comparisons, shell pipes, and template delimiters. A dark navy selection keeps the syntax colors visible when you select a block.
 
 ![Python, shell, TOML and Jinja examples in the Electric palette](assets/electric-preview.png)
 
 ## Install or preview
 
-Download the **pro-hacker-theme-electric** artifact from a successful [GitHub Actions build](https://github.com/tbols2721/hacker-theme-vscode/actions/workflows/package.yml) and extract the ZIP. Choose **Extensions: Install from VSIX...** in VS Code or Insiders, select the VSIX, then choose **Pro Hacker Theme Electric** in **Preferences: Color Theme**.
+1. [Download the latest VSIX](https://github.com/tbols2721/hacker-theme-vscode/releases/download/latest-build/pro-hacker-theme-electric.vsix).
+2. In VS Code or Insiders, run **Extensions: Install from VSIX...** and select the downloaded file.
+3. Choose **Pro Hacker Theme Electric** in **Preferences: Color Theme**.
+
+The download updates after each successful build on `master`. For a specific version or a rollback, choose a numbered release on the [Releases page](https://github.com/tbols2721/hacker-theme-vscode/releases).
 
 For a preview, open this repository in VS Code and press **F5**. In the Extension Development Host, run **Preferences: Color Theme** and choose **Pro Hacker Theme Electric**. Open a file from the examples below to see the colors.
 

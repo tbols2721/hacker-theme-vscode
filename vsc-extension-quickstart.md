@@ -13,15 +13,15 @@ npm ci --ignore-scripts
 npm run package
 ```
 
-The package command rebuilds the theme and PDF guides, runs the tests and produces `pro-hacker-theme-electric-0.2.0.vsix`. The build skips the VSCE license-file check because the source tree has no license file. All npm dependencies are development tools. The extension contributes data only and needs no Node.js installation to run.
+The package command rebuilds the theme and PDF guides, runs the tests and produces `pro-hacker-theme-electric-<version>.vsix`. The build skips the VSCE license-file check because the source tree has no license file. All npm dependencies are development tools. The extension contributes data only and needs no Node.js installation to run.
 
 ## Install
 
-Select **Extensions: Install from VSIX...** in the Command Palette, or run one of these commands in the folder containing the VSIX.
+[Download the latest VSIX](https://github.com/tbols2721/hacker-theme-vscode/releases/download/latest-build/pro-hacker-theme-electric.vsix) and select **Extensions: Install from VSIX...** in the Command Palette. You can also run one of these commands from your downloads folder.
 
 ```sh
-code --install-extension ./pro-hacker-theme-electric-0.2.0.vsix
-code-insiders --install-extension ./pro-hacker-theme-electric-0.2.0.vsix
+code --install-extension ./pro-hacker-theme-electric.vsix
+code-insiders --install-extension ./pro-hacker-theme-electric.vsix
 ```
 
 Choose **Pro Hacker Theme Electric** in **Preferences: Color Theme**. Use **Developer: Reload Window** if an existing window still shows the previous palette.
@@ -33,4 +33,9 @@ Choose **Pro Hacker Theme Electric** in **Preferences: Color Theme**. Use **Deve
 3. Run `npm run build` and `npm test`. Commit the generated [Electric theme](themes/Electric-color-theme.json) and [guides](docs/) with the source changes.
 4. Use **Developer: Inspect Editor Tokens and Scopes** on a sample if a color differs from the guide. Check language mode, installed grammars, semantic highlighting and any user or workspace overrides.
 
-GitHub Actions checks the generated files and uploads the VSIX as a build artifact. It does not publish to the Marketplace.
+## Releases
+
+[GitHub Actions](https://github.com/tbols2721/hacker-theme-vscode/actions/workflows/package.yml) tests the package and checks the generated files. Pull requests and manual runs produce a build artifact only. Successful pushes to `master` also publish the tested VSIX to [GitHub Releases](https://github.com/tbols2721/hacker-theme-vscode/releases).
+
+- **Latest build** updates the `latest-build` tag and the fixed download filename `pro-hacker-theme-electric.vsix`. The release notes identify the source commit.
+- **Numbered releases** keep the first successful build of each version. To create the next rollback point, bump the version with `npm version patch --no-git-tag-version` and commit both npm manifests along with the changes. The workflow creates the version tag and keeps the versioned VSIX available.
