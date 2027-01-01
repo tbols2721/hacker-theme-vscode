@@ -89,7 +89,12 @@ test('bootstrap subset or additional runtime change publishes', t => {
 test('unknown, malformed, empty, wrong head and nonancestor diffs fail closed', t => {
   const f = fixture(t);
   f.put('PIPELINE.md'); const head = f.commit();
+  f.git('tag', '-a', 'fixture-base', f.base, '-m', 'fixture');
+  f.git('tag', '-a', 'fixture-head', head, '-m', 'fixture');
+  const baseTag = f.git('rev-parse', 'refs/tags/fixture-base');
+  const headTag = f.git('rev-parse', 'refs/tags/fixture-head');
   for (const [before, after] of [
+    [baseTag, head], [f.base, headTag],
     ['0'.repeat(40), head], ['not-a-commit', head], [head, head],
     [f.base, f.base], [f.base, '1'.repeat(40)],
   ]) {

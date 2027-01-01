@@ -12,8 +12,9 @@ classify_release() (
   [[ "$after" == "$(git rev-parse HEAD)" ]] || {
     echo "Push head differs from checked-out source" >&2; return 1;
   }
-  git cat-file -e "$before^{commit}"
-  git cat-file -e "$after^{commit}"
+  [[ "$(git cat-file -t "$before")" == commit && "$(git cat-file -t "$after")" == commit ]] || {
+    echo "Push identifiers must be exact commit objects" >&2; return 1;
+  }
   git merge-base --is-ancestor "$before" "$after" || {
     echo "Push baseline is not an ancestor; refusing release" >&2; return 1;
   }
