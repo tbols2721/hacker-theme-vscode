@@ -58,28 +58,28 @@ checkout credentials, installs with `npm ci --ignore-scripts`, packages,
 checks the generated theme and guides, and uploads the VSIX artifact.
 No explicit secret credential is required in this job.
 
-The separate release job runs **only on a push to master** after the
-package job succeeds. It requests contents-write, downloads the tested
+The separate release job runs only on an **eligible push to master** after
+the package job succeeds and the verified diff gate returns publish=true. It requests contents-write, downloads the tested
 artifact, verifies the current master SHA, checks the package version,
 creates a numbered release only if it does not exist, and then updates the
 moving `latest-build` release asset/tag/notes. It does not publish to the
 Marketplace. No repository secret name is referenced; publication uses
 GitHub's built-in token.
 
-The moving latest-build release updates on **every successful master push**,
-including a merge containing only documentation. Do not merge this runbook
-just for the sake of a green PR if the operator did not authorize a release
-update. A package-only PR is the safe validation path. The last existing
-master build before this runbook was successful at the reviewed baseline;
-check the current exact PR head independently.
+The eligibility step checks full Git history, exact before/head commit object
+types, current checkout and ancestry. A push changing only `PIPELINE.md`
+skips publication; all other normal eligible changes preserve the existing
+publisher behavior. An invalid, missing, or empty diff fails the package job
+and cannot publish. A narrowly scoped, exact prior-master and four-path
+exception permitted the initial guard installation without changing existing
+release assets. It does not apply to later pushes.
 
 ## Security and packaging
 
 The local packager excludes source generators, tests, workflow files,
 node_modules and previous VSIX artifacts using
 [.vscodeignore](.vscodeignore). It includes guides and extension resources.
-It does not currently exclude this new runbook, so a docs-only change may
-also change package bytes. No explicit secret scan or vulnerability audit
+The packager explicitly excludes this maintainer-only runbook. No explicit secret scan or vulnerability audit
 is part of this workflow. Review the dependency lockfile and packaged
 inventory before release. Do not add service credentials, user settings,
 browser profiles, or application telemetry.
@@ -90,24 +90,22 @@ latest-build moving alias is intentionally mutable. Never change the alias
 as part of documentation validation. No required status context was
 configured at this review baseline.
 
-## Proposed follow-up, not implemented by this document
+## Verification and maintenance
 
-To permit documentation-only merges without updating latest-build:
+Keep package tests on pull requests and every master push. The synthetic
+Git fixtures in `tests/release-eligibility.test.mjs` exercise docs-only and
+runtime changes, mixed/multi-commit pushes, rename and unusual pathname
+handling, exact bootstrap restrictions, invalid baselines and annotated tag
+object rejection. Run the focused suite with:
 
-1. Exclude this maintainer-only `PIPELINE.md` from the packaged VSIX explicitly.
-   Keep the existing product README, generated PDF guides and extension payload
-   eligible for release.
-2. Preserve the package/test workflow on PRs and every master push. Add a
-   release-eligibility result based on a reviewed exact before/head diff for
-   master push and skip release only when every change is an expressly
-   non-packaged maintenance document. Do not skip package tests for docs.
-3. Use an actual Git diff of the immutable push base and head, including
-   renames/deletions. Missing base, unsafe diff, or ambiguous classification
-   must fail closed, not authorize publication. Preserve intended package
-   release for normal runtime/theme/grammar/manifest/docs-guide changes.
-4. Require tests for a docs-only push, mixed changes, a normal package change,
-   and invalid base. Recheck that old release assets and tag are unchanged
-   before approval.
+```sh
+node --test tests/release-eligibility.test.mjs
+```
 
-This is a separate workflow change requiring independent review. It is not
-applied by this runbook and does not authorize a release or a tag update.
+The initial guard was merged at 05e404442a5f11fc64d6dd7ecff7d9781c41bc66.
+Its [exact hosted run](https://github.com/tbols2721/hacker-theme-vscode/actions/runs/53112034197)
+passed package and eligibility; release was skipped. The existing latest-build
+tag, release and asset metadata were identical before and after that run.
+Recheck the exact main run and release identity after any documentation-only
+maintenance merge. Do not dispatch a release or modify a moving tag just to
+validate documentation.
