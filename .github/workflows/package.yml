@@ -13,10 +13,13 @@ jobs:
   package:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.eligibility.outputs.publish }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
@@ -25,6 +28,18 @@ jobs:
       - run: npm run package
       - name: Check generated theme and guides
         run: git diff --exit-code -- themes docs
+      - name: Determine release eligibility
+        id: eligibility
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          result=$(bash .github/scripts/release-eligibility.sh "$PUSH_BEFORE" "$PUSH_AFTER")
+          [[ "$result" == publish=true || "$result" == publish=false ]]
+          printf '%s\n' "$result" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: pro-hacker-theme-electric
@@ -33,7 +48,7 @@ jobs:
 
   release:
     needs: package
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.package.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
